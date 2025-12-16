@@ -1,0 +1,31 @@
+// サイトの基本設定
+// map型変数の有効化
+@use "sass:map";
+
+// 幅関係の設定----------------------------------
+$header-height-sp: 60px;
+$header-height-pc: 70px;
+
+// フォント関係の設定--------------------------
+$font-family: "Noto Serif JP", serif;
+$font-size-base: 16px;
+$line-height-base: 1.7;
+$font-weight-base: 300;
+
+// 色関係の設定-------------------------------
+$color-base: #333;
+$color-main: #3ea1d1;
+$color-background-base: #fff;
+
+// ブレイクポイント------------------------------
+$breakpoints: (
+  sp: "(width < 768px)",
+  pc: "(width >= 768px)",
+) !default;
+
+// メディアクエリの定義--------------------------
+@mixin mq($bp: pc) {
+  @media #{map.get($breakpoints, $bp)} {
+    @content;
+  }
+}
